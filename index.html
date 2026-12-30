@@ -108,8 +108,8 @@
 
   <!-- Navigation Bar -->
   <header class="fixed top-0 w-full z-40 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-2.5 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
         <img src="logo-dj-tony.jpg" alt="Logo DJ TONY" class="h-11 w-11 rounded-full object-cover border border-cyan-400/60 shadow-[0_0_15px_rgba(6,182,212,0.5)] group-hover:scale-105 transition" />
         <span class="sr-only">DJ TONY</span>
       </a>
@@ -121,12 +121,65 @@
         <a href="#contact" class="hover:text-cyan-400 transition" data-i18n="nav_contact">Prenota</a>
       </nav>
 
-      <!-- Language Switcher (IT, DE, EN, FR) -->
-      <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-full border border-white/10">
-        <button onclick="setLanguage('it')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition bg-purple-600 text-white" data-lang="it">IT</button>
-        <button onclick="setLanguage('de')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-300 hover:text-white" data-lang="de">DE</button>
-        <button onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-300 hover:text-white" data-lang="en">EN</button>
-        <button onclick="setLanguage('fr')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-300 hover:text-white" data-lang="fr">FR</button>
+      <div class="flex items-center gap-2">
+        <!-- Menu a tendina (Desktop & Mobile) -->
+        <div class="relative">
+          <button
+            id="nav-dropdown-btn"
+            type="button"
+            onclick="toggleNavDropdown()"
+            aria-expanded="false"
+            aria-controls="nav-dropdown-menu"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition"
+          >
+            <i class="fa-solid fa-bars text-cyan-400"></i>
+            <span data-i18n="menu_label">Menu</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-300"></i>
+          </button>
+
+          <div
+            id="nav-dropdown-menu"
+            class="hidden absolute right-0 mt-2 w-56 rounded-2xl glass border border-white/15 shadow-2xl py-2 z-50"
+          >
+            <a href="#home" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition">
+              <i class="fa-solid fa-house w-4 text-purple-400"></i>
+              <span data-i18n="nav_home">Home</span>
+            </a>
+            <a href="#story" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition">
+              <i class="fa-solid fa-book-open w-4 text-cyan-400"></i>
+              <span data-i18n="nav_story">Storia</span>
+            </a>
+            <a href="#genres" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition">
+              <i class="fa-solid fa-music w-4 text-pink-400"></i>
+              <span data-i18n="nav_genres">Generi</span>
+            </a>
+            <a href="#gallery" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition">
+              <i class="fa-solid fa-photo-film w-4 text-amber-400"></i>
+              <span data-i18n="nav_gallery">Foto & Video</span>
+            </a>
+            <a href="#contact" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-200 hover:bg-white/10 hover:text-cyan-300 transition">
+              <i class="fa-solid fa-calendar-check w-4 text-emerald-400"></i>
+              <span data-i18n="nav_contact">Prenota</span>
+            </a>
+            <div class="my-1.5 border-t border-white/10"></div>
+            <a href="https://wa.me/491722487806" target="_blank" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-emerald-400 hover:bg-white/10 transition">
+              <i class="fa-brands fa-whatsapp w-4"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://instagram.com/dj.tony.m9611" target="_blank" onclick="closeNavDropdown()" class="flex items-center gap-3 px-4 py-2.5 text-sm text-pink-400 hover:bg-white/10 transition">
+              <i class="fa-brands fa-instagram w-4"></i>
+              <span>@dj.tony.m9611</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Language Switcher (IT, DE, EN, FR) -->
+        <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-full border border-white/10">
+          <button onclick="setLanguage('it')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition bg-purple-600 text-white" data-lang="it">IT</button>
+          <button onclick="setLanguage('de')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-300 hover:text-white" data-lang="de">DE</button>
+          <button onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-300 hover:text-white" data-lang="en">EN</button>
+          <button onclick="setLanguage('fr')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-300 hover:text-white" data-lang="fr">FR</button>
+        </div>
       </div>
     </div>
   </header>
@@ -344,8 +397,9 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 py-8 text-center text-slate-500 text-sm">
+  <footer class="border-t border-white/10 py-8 text-center text-slate-500 text-sm space-y-2">
     <p>© 2026 <strong class="text-white">DJ TONY</strong> • Stuttgarter Str. 111, 73066 Uhingen (Göppingen), Deutschland</p>
+    <p class="text-slate-400" data-i18n="footer_credit">il sito è stato creato da : MarinoLab</p>
   </footer>
 
   <!-- Scripts -->
@@ -364,6 +418,30 @@
       btn.textContent = g;
       btn.onclick = () => btn.classList.toggle("active");
       gContainer.appendChild(btn);
+    });
+
+    function toggleNavDropdown() {
+      const menu = document.getElementById("nav-dropdown-menu");
+      const btn = document.getElementById("nav-dropdown-btn");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", String(isHidden));
+    }
+
+    function closeNavDropdown() {
+      const menu = document.getElementById("nav-dropdown-menu");
+      const btn = document.getElementById("nav-dropdown-btn");
+      menu.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = document.getElementById("nav-dropdown-btn");
+      const menu = document.getElementById("nav-dropdown-menu");
+      if (!btn || !menu) return;
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        closeNavDropdown();
+      }
     });
 
     function enterSite() {
@@ -393,7 +471,7 @@
     const i18n = {
       it: {
         intro_btn: "Entra nello Show",
-        nav_story: "Storia", nav_genres: "Generi", nav_gallery: "Foto & Video", nav_contact: "Prenota",
+        menu_label: "Menu", nav_home: "Home", nav_story: "Storia", nav_genres: "Generi", nav_gallery: "Foto & Video", nav_contact: "Prenota",
         hero_badge: "Il tuo DJ a Göppingen & Uhingen",
         hero_title_1: "Accendi la tua festa con",
         hero_sub: "Energia pura, console Denon DJ professionale, impianto luci spettacolare e la musica giusta per far ballare ogni generazione fino all'alba.",
@@ -409,11 +487,12 @@
         contact_title: "Prenota DJ TONY", contact_sub: "Disponibile a Göppingen, Uhingen, Stoccarda e in tutto il Baden-Württemberg. Scrivimi ora per verificare la disponibilità!",
         lbl_phone: "Telefono / WhatsApp", lbl_address: "Indirizzo",
         form_title: "Richiedi un preventivo rapido", form_name: "Il tuo nome", form_date: "Data evento",
-        form_type: "Tipo di evento", form_msg: "Messaggio / Generi preferiti", form_btn: "Invia su WhatsApp"
+        form_type: "Tipo di evento", form_msg: "Messaggio / Generi preferiti", form_btn: "Invia su WhatsApp",
+        footer_credit: "il sito è stato creato da : MarinoLab"
       },
       de: {
         intro_btn: "Show starten",
-        nav_story: "Story", nav_genres: "Musik", nav_gallery: "Fotos & Video", nav_contact: "Buchen",
+        menu_label: "Menü", nav_home: "Start", nav_story: "Story", nav_genres: "Musik", nav_gallery: "Fotos & Video", nav_contact: "Buchen",
         hero_badge: "Dein DJ in Göppingen & Uhingen",
         hero_title_1: "Mach deine Party legendär mit",
         hero_sub: "Pure Energie, professionelles Denon DJ-Setup, beeindruckende Lichtshow und der perfekte Sound für jede Generation bis zum Morgengrauen.",
@@ -429,11 +508,12 @@
         contact_title: "DJ TONY buchen", contact_sub: "Verfügbar in Göppingen, Uhingen, Stuttgart und ganz Baden-Württemberg. Frag jetzt deinen Wunschtermin an!",
         lbl_phone: "Telefon / WhatsApp", lbl_address: "Adresse",
         form_title: "Schnelle Anfrage senden", form_name: "Dein Name", form_date: "Event-Datum",
-        form_type: "Art der Feier", form_msg: "Nachricht / Wunschmusik", form_btn: "Per WhatsApp senden"
+        form_type: "Art der Feier", form_msg: "Nachricht / Wunschmusik", form_btn: "Per WhatsApp senden",
+        footer_credit: "il sito è stato creato da : MarinoLab"
       },
       en: {
         intro_btn: "Enter the Show",
-        nav_story: "Story", nav_genres: "Genres", nav_gallery: "Media", nav_contact: "Book",
+        menu_label: "Menu", nav_home: "Home", nav_story: "Story", nav_genres: "Genres", nav_gallery: "Media", nav_contact: "Book",
         hero_badge: "Your DJ in Göppingen & Uhingen",
         hero_title_1: "Light up your party with",
         hero_sub: "Pure energy, professional Denon DJ rig, stunning light show and the right sound to keep every generation dancing until sunrise.",
@@ -449,11 +529,12 @@
         contact_title: "Book DJ TONY", contact_sub: "Available in Göppingen, Uhingen, Stuttgart and all of Baden-Württemberg. Check your date now!",
         lbl_phone: "Phone / WhatsApp", lbl_address: "Address",
         form_title: "Quick booking request", form_name: "Your name", form_date: "Event date",
-        form_type: "Event type", form_msg: "Message / Favorite genres", form_btn: "Send via WhatsApp"
+        form_type: "Event type", form_msg: "Message / Favorite genres", form_btn: "Send via WhatsApp",
+        footer_credit: "il sito è stato creato da : MarinoLab"
       },
       fr: {
         intro_btn: "Entrer dans le Show",
-        nav_story: "Histoire", nav_genres: "Styles", nav_gallery: "Photos & Vidéo", nav_contact: "Réserver",
+        menu_label: "Menu", nav_home: "Accueil", nav_story: "Histoire", nav_genres: "Styles", nav_gallery: "Photos & Vidéo", nav_contact: "Réserver",
         hero_badge: "Votre DJ à Göppingen & Uhingen",
         hero_title_1: "Enflammez votre soirée avec",
         hero_sub: "Énergie pure, console Denon DJ pro, jeux de lumières spectaculaires et la musique idéale pour faire danser toutes les générations.",
@@ -469,7 +550,8 @@
         contact_title: "Réserver DJ TONY", contact_sub: "Disponible à Göppingen, Uhingen, Stuttgart et dans tout le Bade-Wurtemberg.",
         lbl_phone: "Téléphone / WhatsApp", lbl_address: "Adresse",
         form_title: "Demande rapide", form_name: "Votre nom", form_date: "Date de l'événement",
-        form_type: "Type d'événement", form_msg: "Message / Styles préférés", form_btn: "Envoyer sur WhatsApp"
+        form_type: "Type d'événement", form_msg: "Message / Styles préférés", form_btn: "Envoyer sur WhatsApp",
+        footer_credit: "il sito è stato creato da : MarinoLab"
       }
     };
 
